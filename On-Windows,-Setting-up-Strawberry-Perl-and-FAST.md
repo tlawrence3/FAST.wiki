@@ -125,6 +125,22 @@ Back in the FAST directory:
 
 You may find missing Perl modules that FAST is dependent on, during these steps.
 
+Sample output:
+
+    C:\Documents and Settings\Peter\My Documents\ardell_2014\FAST>perl5.20.1 Makefil
+    e.PL
+    Warning: prerequisite Bit::Vector 0 not found.
+    Warning: prerequisite Devel::Size 0 not found.
+    Warning: prerequisite List::Gen 0 not found.
+    Warning: prerequisite Sort::Key 0 not found.
+    Warning: prerequisite Sort::MergeSort 0 not found.
+    Warning: prerequisite Test::Script::Run 0 not found.
+    Generating a dmake-style Makefile
+    Writing Makefile for FAST
+    Writing MYMETA.yml and MYMETA.json
+
+
+
 Explanation: http://stackoverflow.com/questions/6643939/installing-modules-using-strawberry-perl
 
 Note that running `cpan` or `cpanm` in the command line to fix dependencies may lead to the same confusion as earlier; the `cpan` and `cpanm` commands may belong to a different Perl installation.  `perl5.20.1 -MCPAN -e shell` opens the CPAN shell and ensures you are working within the Strawberry Perl installation.
