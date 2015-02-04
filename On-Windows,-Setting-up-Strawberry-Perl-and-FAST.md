@@ -121,10 +121,33 @@ Back in the FAST directory:
 3. `dmake test`
 4. `dmake install`
 
+#Acquiring Missing Dependencies#
+
 You may find missing Perl modules that FAST is dependent on, during these steps.
 
 Explanation: http://stackoverflow.com/questions/6643939/installing-modules-using-strawberry-perl
 
 Note that running `cpan` or `cpanm` in the command line to fix dependencies may lead to the same confusion as earlier; the `cpan` and `cpanm` commands may belong to a different Perl installation.  `perl5.20.1 -MCPAN -e shell` opens the CPAN shell and ensures you are working within the Strawberry Perl installation.
+
+A firewall may prevent CPAN from working, giving errors like this:
+
+    cpan> install Sort::Key
+    Fetching with LWP:
+    http://cpan.strawberryperl.com/modules/03modlist.data.gz
+    LWP failed with code[500] message[Can't connect to cpan.strawberryperl.com:80]
+    Warning: no success downloading 'C:\STRAWB~1\cpan\sources\modules\03modlist.data
+    .gz.tmp4324'. Giving up on it.
+    Fetching with LWP:
+    http://www.cpan.org/modules/03modlist.data.gz
+    LWP failed with code[500] message[Can't connect to www.cpan.org:80]
+    Warning: no success downloading 'C:\STRAWB~1\cpan\sources\modules\03modlist.data
+    .gz.tmp4324'. Giving up on it.
+    Fetching with LWP:
+    http://www.cpan.org/modules/03modlist.data.gz
+    LWP failed with code[500] message[Can't connect to www.cpan.org:80]
+
+This firewall may be a hardware firewall on the network, or it may be a software firewall like Symantec or McAfee on your own computer.  Check that software firewalls are not blocking CPAN.
+
+Explanation: http://stackoverflow.com/questions/6611382/how-to-install-module-strawberry-perl-issues
 
 
