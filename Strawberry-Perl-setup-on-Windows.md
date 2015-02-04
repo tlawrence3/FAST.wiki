@@ -108,7 +108,10 @@ You can prove that the executable used belongs to Strawberry Perl with our pseud
 
 Now we can use Strawberry Perl's interpreter to make FAST.
 
-#Windows-specific Installation#
+#Windows-specific Installation, with Strawberry Perl's interpreter#
+
+Use the up-to-date Strawberry Perl interpreter found earlier.  In this case, it is `perl5.20.1`.
+
 Strawberry Perl provides the `dmake` command in place of GNU `make`.
 
 Back in the FAST directory:
@@ -118,3 +121,8 @@ Back in the FAST directory:
 3. `dmake test`
 4. `dmake install`
 
+You may find missing Perl modules that FAST is dependent on, during these steps.
+
+Explanation: http://stackoverflow.com/questions/6643939/installing-modules-using-strawberry-perl
+
+Note that running `cpan` in the command line may lead to the same confusion as earlier; the `cpan` command may belong to a different Perl installation.  `perl5.20.1 -MCPAN -e shell` ensures you are actually using Strawberry Perl.
