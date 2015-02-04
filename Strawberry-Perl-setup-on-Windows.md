@@ -125,4 +125,4 @@ You may find missing Perl modules that FAST is dependent on, during these steps.
 
 Explanation: http://stackoverflow.com/questions/6643939/installing-modules-using-strawberry-perl
 
-Note that running `cpan` in the command line may lead to the same confusion as earlier; the `cpan` command may belong to a different Perl installation.  `perl5.20.1 -MCPAN -e shell` ensures you are actually using Strawberry Perl.
+Note that running `cpan` in the command line to fix dependencies may lead to the same confusion as earlier; the `cpan` command may belong to a different Perl installation.  `perl5.20.1 -MCPAN -e shell` ensures you are actually using Strawberry Perl.
