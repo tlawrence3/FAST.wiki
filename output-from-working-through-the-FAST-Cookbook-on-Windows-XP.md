@@ -15,7 +15,7 @@ C:\Documents and Settings\Peter\My Documents\ardell_2014\FAST\t\data>for %i in (
    C:\strawberry\perl\site\bin\fascut
 ```
 http://stackoverflow.com/questions/304319/is-there-an-equivalent-of-which-on-the-windows-command-line
-
+Specific answer: http://stackoverflow.com/a/304441
 
 2.1.2
 
