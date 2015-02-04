@@ -31,7 +31,7 @@ This trick exists because Windows XP does not have an equivalent to Unix's `whic
 
 Explanation: http://stackoverflow.com/a/304441
 
-In this case, the Perl interpreter was packaged with Git:
+In this case, the outdated Perl interpreter was packaged with Git:
 
     C:\Documents and Settings\Peter\My Documents\ardell_2014\FAST> for %i in (perl.e
     xe) do @echo.   %~$PATH:i
