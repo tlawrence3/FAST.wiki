@@ -80,7 +80,7 @@ The installation of Strawberry Perl did add its directory to the Path, but at th
 
 There is more than one way to edit the Path (http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/).
 
-Without fixing the Path, you can run the more-specifically named Perl executable you've found.  In this case, the executable is named `perl5.20.1`.  Its containing directory exists in the path, and this executable's name is unlikely to be preempted by a different Perl installation.
+Without fixing the Path, you can run the more-specifically named Perl executable you've found.  In this case, the executable is named `perl5.20.1.exe`.  Its containing directory exists in the path, and this executable's name is unlikely to be preempted by a different Perl installation.
 
 Version is correct, but note that Strawberry Perl isn't referenced in the output.
 
@@ -110,3 +110,11 @@ Now we can use Strawberry Perl's interpreter to make FAST.
 
 #Windows-specific Installation#
 Strawberry Perl provides the `dmake` command in place of GNU `make`.
+
+Back in the FAST directory:
+
+1. `perl5.20.1 Makefile.PL`
+2. `dmake`
+3. `dmake test`
+4. `dmake install`
+
