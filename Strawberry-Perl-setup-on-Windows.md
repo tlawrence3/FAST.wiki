@@ -27,13 +27,41 @@ The origin of this old Perl interpreter can be found with this command:
 
     for %i in (perl.exe) do @echo.   %~$PATH:i
 
+This trick exists because Windows XP does not have an equivalent to Unix's `which` command.
+
+Explanation: http://stackoverflow.com/a/304441
+
 In this case, the Perl interpreter was packaged with Git:
 
     C:\Documents and Settings\Peter\My Documents\ardell_2014\FAST> for %i in (perl.e
     xe) do @echo.   %~$PATH:i
          C:\Program Files\Git\bin\perl.exe
 
-aoeuaoeu
+Find the intended Perl interpreter in your Strawberry Perl installation.  Typically, Strawberry Perl's executables can be found in `C:\Strawberry\perl\bin`.
+
+    C:\>cd C:\Strawberry\perl\bin
+
+    C:\Strawberry\perl\bin>ls perl*
+    perl.exe        perlbug.bat  perlglob.bat  perlthanks.bat
+    perl5.20.1.exe  perldoc      perlglob.exe  perltidy
+    perl520.dll     perldoc.bat  perlivp.bat   perltidy.bat
+
+Look at your Path with `PATH`:
+
+    C:\Strawberry\perl\bin>PATH
+    PATH=C:\Program Files\NVIDIA Corporation\PhysX\Common;C:\WINDOWS\system32;C:\WIN
+    DOWS;C:\WINDOWS\System32\Wbem;C:\Program Files\QuickTime\QTSystem\;C:\WINDOWS\sy
+    stem32\WindowsPowerShell\v1.0;C:\Program Files\GnuWin32\bin\;C:\Program Files\em
+    acs-24.3\bin;C:\Program Files\Git\bin\;C:\Program Files\ClustalW2\;C:\Strawberry
+    \c\bin;C:\Strawberry\perl\site\bin;C:\Strawberry\perl\bin
+
+The installation of Strawberry Perl did add its directory to the Path, but at the end of the Path, so Strawberry Perl's executables have been preempted by Git's Perl, in a different folder.
+
+There is more than one way to edit the Path (http://www.howtogeek.com/118594/how-to-edit-your-system-path-for-easy-command-line-access/).
+
+Without fixing the Path, you can run the more-specifically named Perl executable you've found.  In this case, the executable is named `perl5.20.1`.  Its containing directory exists in the path, and this executable's name is unlikely to be preempted by a different Perl installation.
+
+Version is correct, but note that Strawberry Perl isn't referenced in the output.
 
     C:\Documents and Settings\Peter\My Documents\ardell_2014\FAST>perl5.20.1 -v
 
@@ -49,3 +77,9 @@ aoeuaoeu
     this system using "man perl" or "perldoc perl".  If you have access to the
     Internet, point your browser at http://www.perl.org/, the Perl Home Page.
 
+You can prove that the executable used belongs to Strawberry Perl with our pseudo-`which` command:
+
+    for %i in (perl5.20.1.exe) do @echo.   %~$PATH:i
+
+    C:\Strawberry\perl\bin>    for %i in (perl5.20.1.exe) do @echo.   %~$PATH:i
+       C:\Strawberry\perl\bin\perl5.20.1.exe
