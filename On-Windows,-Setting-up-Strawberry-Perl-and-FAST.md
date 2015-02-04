@@ -150,4 +150,8 @@ This firewall may be a hardware firewall on the network, or it may be a software
 
 Explanation: http://stackoverflow.com/questions/6611382/how-to-install-module-strawberry-perl-issues
 
+In my own case, the problem was not resolved until a software firewall was disabled and the CPAN shell's configuration subsequently reset: http://stackoverflow.com/a/26211596/1007926
+
+
+
 
