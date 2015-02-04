@@ -27,7 +27,7 @@ The origin of this old Perl interpreter can be found with this command:
 
     for %i in (perl.exe) do @echo.   %~$PATH:i
 
-This trick exists because Windows XP does not have an equivalent to Unix's `which` command.
+This trick exists because Windows XP does not have an equivalent to Unix's `which` command.  Note that searching for `perl` will not yield the same result.  The command line provides the convenience of calling executables while omitting the '.exe' suffix.  However, the suffix needs to be included in this short batch script, or alternatively, reg-exp must be used.
 
 Explanation: http://stackoverflow.com/a/304441
 
@@ -37,7 +37,28 @@ In this case, the Perl interpreter was packaged with Git:
     xe) do @echo.   %~$PATH:i
          C:\Program Files\Git\bin\perl.exe
 
-Find the intended Perl interpreter in your Strawberry Perl installation.  Typically, Strawberry Perl's executables can be found in `C:\Strawberry\perl\bin`.
+Find the intended Perl interpreter in your Strawberry Perl installation.  Use a `*` wildcard to find all `perl` executables in the Path:
+
+    for %i in (perl*) do @echo.   %~$PATH:i
+
+    C:\Strawberry\perl\bin>    for %i in (perl*) do @echo.   %~$PATH:i
+       C:\Program Files\Git\bin\perl.exe
+       C:\Strawberry\perl\bin\perl5.20.1.exe
+       C:\Strawberry\perl\bin\perl520.dll
+       C:\Strawberry\perl\bin\perlbug.bat
+       C:\Strawberry\perl\bin\perldoc
+       C:\Strawberry\perl\bin\perldoc.bat
+       C:\Strawberry\perl\bin\perlglob.bat
+       C:\Strawberry\perl\bin\perlglob.exe
+       C:\Strawberry\perl\bin\perlivp.bat
+       C:\Strawberry\perl\bin\perlthanks.bat
+       C:\Strawberry\perl\bin\perltidy
+       C:\Strawberry\perl\bin\perltidy.bat
+
+`perl5.20.1.exe` looks promising.
+
+Alternatively, go to Strawberry Perl's files and search for the executable manually.
+Typically, Strawberry Perl's executables can be found in `C:\Strawberry\perl\bin`.
 
     C:\>cd C:\Strawberry\perl\bin
 
@@ -83,3 +104,9 @@ You can prove that the executable used belongs to Strawberry Perl with our pseud
 
     C:\Strawberry\perl\bin>    for %i in (perl5.20.1.exe) do @echo.   %~$PATH:i
        C:\Strawberry\perl\bin\perl5.20.1.exe
+
+
+Now we can use Strawberry Perl's interpreter to make FAST.
+
+#Windows-specific Installation#
+Strawberry Perl provides the `dmake` command in place of GNU `make`.
