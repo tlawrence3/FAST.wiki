@@ -3,7 +3,6 @@
 5.20.1
 * Windows: several dependencies not supported
 * Mac: several dependencies not supported
-___
 
 #Perl 5.18#
 5.18.4
@@ -12,8 +11,6 @@ ___
 
 5.18.2
 * Ubuntu: All good
-
-___
 
 #Perl 5.16#
 
