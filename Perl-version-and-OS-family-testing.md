@@ -1,5 +1,8 @@
 #Perl 5.20#
 
+5.20.1
+* Windows: several dependencies not supported
+* Mac: several dependencies not supported
 ___
 
 #Perl 5.18#
@@ -13,3 +16,7 @@ ___
 ___
 
 #Perl 5.16#
+
+5.16.3
+* Windows: all good
+* Mac: all good
