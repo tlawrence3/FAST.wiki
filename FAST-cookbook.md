@@ -151,15 +151,14 @@ If we are interested in the codon usage of our gene, we can edit the
 last command-line (by typing `up-arrow` on most UNIX shells) and
 replace `fasxl` with `fascodon` at the end of our pipeline. `fascodon`
 reprints the input sequence with the counts of each codon with 
-information on starts and stops appended to the identifier. With the following
+information on starts and stops appended to the description. With the following
 code, we can see that the most frequently used codon in this example
 is `AAT` (encoding an Arginine)
 
     fascut 186512..186853 t/data/chr01.fsa | fasrc | fascodon
 
-Appending the `-t` option to the command will give the codon frequencies
-for both the input sequence and the reverse complement in a verbose
-table format as follows 
+Appending the `-t` option to the command will give codon usage
+in a table format as follows 
 
     fascut 186512..186853 t/data/chr01.fsa | fasrc | fascodon -t
 
