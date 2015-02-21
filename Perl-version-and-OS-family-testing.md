@@ -2,14 +2,16 @@
 
 5.20.1
 * Windows: several dependencies not supported
-* Mac: several dependencies not supported
+* Mac: All good
 
 #Perl 5.18#
 5.18.4
-* Windows: Test::Script::Run not supported, all else good
+* Windows: All good
 * Mac: All good
 
 5.18.2
+* Windows: All good
+* Mac: All good
 * Ubuntu: All good
 
 #Perl 5.16#
